@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}  Chai Detail Page {% endblock %}
+
+
+{% block content %}
+    <h1> Chai Detail Page</h1>
+
+    <h3 class="text-2xl font-bold">{{ chai.name }}</h3>
+    <img src="{{ chai.image.url }}" alt="{{ chai.name }}" width="400px">
+    <p>Type: {{ chai.type }}</p>
+    <p>Description: {{ chai.description }}</p>  
+    <h3>Price: ${{ chai.price }}</h3>
+    
+
+
+
+{% endblock %}
+

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %} All Chais {% endblock %}
+
+
+{% block content %}
+    <h1 class="text-2xl font-bold text-center">All types of Chai</h1>
+
+    <div class="grid grid-cols-3 gap-4 m-4"> 
+
+    {% for chai in chais %}
+    <div class= "bg-blue-900  p-5 rounded tex-center">
+        <img  class = "rounded shadow-lg mx-auto" src="{{ chai.image.url }}" width="200px" alt="{{ chai.name }}">
+        <h3 class="text-1xl  font-bold text-center">{{ chai.name }} </h3>
+        <h3 class="text-1xl font-bold text-center">Price: ${{ chai.price }}</h3>
+        <a href="{% url 'chai_detail' chai.id %}">
+            <button 
+            type="button"
+             class = "inline-flex items-center w-[100%] justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500"> {{chai.type}}-{{chai.id}}</button> </a>
+    </div>
+{% endfor %}
+ 
+{% endblock %}
+
